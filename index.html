@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesignChat - AI design in your chat</title>
+<meta name="description" content="DesignChat is an AI design tool that works inside the chat apps you already use. Pledge once: $10 at launch for lifetime premium access.">
+<style>
+  :root {
+    --page: #f3f4f6;
+    --card: #ffffff;
+    --ink: #18181b;
+    --ink-2: #52525b;
+    --ink-3: #8a8f98;
+    --hairline: #e7e8eb;
+    --note-bg: #f0f7ff;
+    --note-border: #d6e7fa;
+    --green: #157f3d;
+    --green-bg: #e9f7ef;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    max-width: 680px;
+    margin: 40px auto;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 48px 44px 36px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  }
+  @media (max-width: 600px) {
+    .card { margin: 0; border: none; border-radius: 0; padding: 32px 20px 28px; }
+  }
+  header .topline {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
+  .chip {
+    font-size: 12.5px; font-weight: 600; color: var(--green);
+    background: var(--green-bg); border-radius: 999px; padding: 5px 12px;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .intro { color: var(--ink-2); font-size: 16px; margin: 18px 0 28px; }
+  figure { margin: 0 0 8px; }
+  figure img { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--hairline); }
+  figcaption, .caption { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }
+  section { margin-top: 36px; }
+  .label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3); margin: 0 0 4px;
+  }
+  h2 { font-size: 21px; margin: 0 0 14px; letter-spacing: -0.01em; }
+  .rows { border-top: 1px solid var(--hairline); }
+  .row { padding: 13px 0; border-bottom: 1px solid var(--hairline); }
+  .row .name { font-weight: 650; font-size: 15px; }
+  .row .detail { color: var(--ink-2); font-size: 14.5px; margin-top: 2px; }
+  ol.steps { margin: 0; padding-left: 0; list-style: none; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step; position: relative; padding: 9px 0 9px 40px;
+    color: var(--ink-2); font-size: 15px;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 10px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--page); color: var(--ink);
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 20px 0 6px; }
+  @media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+  .fact .flabel { font-size: 12.5px; color: var(--ink-3); }
+  .fact .fvalue { font-size: 15px; font-weight: 650; margin-top: 1px; }
+  .callout {
+    background: var(--note-bg); border: 1px solid var(--note-border);
+    border-radius: 12px; padding: 16px 18px; margin: 22px 0;
+  }
+  .callout .ctitle { font-weight: 700; font-size: 14.5px; margin-bottom: 4px; }
+  .callout p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .pledge-btn {
+    display: block; text-align: center;
+    background: var(--ink); color: #fff; text-decoration: none;
+    font-weight: 650; font-size: 16px;
+    padding: 14px 20px; border-radius: 10px; margin: 24px 0 10px;
+  }
+  .pledge-btn:hover { background: #000; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .sub { font-size: 12.5px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 2px; }
+  section p { color: var(--ink-2); font-size: 15px; margin: 0 0 10px; }
+  footer {
+    margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--hairline);
+    font-size: 12.5px; color: var(--ink-3);
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div class="topline">
+        <h1>DesignChat</h1>
+        <span class="chip">Founding pledge open</span>
+      </div>
+      <p class="intro">DesignChat is an AI design tool that works inside the chat apps you already use, including ChatGPT, Claude and Gemini. Describe the marketing creative you need in a conversation, and get a layered, editable design you can keep working on.</p>
+    </header>
+
+    <figure>
+      <img src="hero.png" alt="Illustration of a chat conversation producing a layered marketing design">
+      <figcaption>Illustrative image.</figcaption>
+    </figure>
+
+    <section>
+      <p class="label">What you can do</p>
+      <div class="rows">
+        <div class="row">
+          <div class="name">Create in chat</div>
+          <div class="detail">Describe the marketing creative you need inside ChatGPT, Claude or Gemini, and get a finished design without leaving the conversation.</div>
+        </div>
+        <div class="row">
+          <div class="name">Keep every layer editable</div>
+          <div class="detail">Your design stays layered. Text, images and colors can each be changed later, without starting over.</div>
+        </div>
+        <div class="row">
+          <div class="name">Your logo stays intact</div>
+          <div class="detail">Add your logo once and it is preserved on every design, exactly as it should look.</div>
+        </div>
+        <div class="row">
+          <div class="name">Resize in one click</div>
+          <div class="detail">One design becomes every size you need: stories, posts, banners and more, in a single click.</div>
+        </div>
+        <div class="row">
+          <div class="name">Manage in one place</div>
+          <div class="detail">Your creatives stay organized, so you can come back to any of them and keep editing.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">How it works</p>
+      <ol class="steps">
+        <li>Open the chat app you already use: ChatGPT, Claude or Gemini.</li>
+        <li>Describe the creative you need and share your logo.</li>
+        <li>Get a layered, editable design, then ask for changes in plain words.</li>
+        <li>Resize it for every platform in one click.</li>
+      </ol>
+    </section>
+
+    <figure style="margin-top:36px;">
+      <img src="resize.png" alt="Illustration of one design adapted to story, square, post and banner sizes">
+      <figcaption>Illustrative image.</figcaption>
+    </figure>
+
+    <section>
+      <p class="label">Founding offer</p>
+      <h2>Pledge now: $10 once, premium for life</h2>
+      <p>Pledge today and pay a one-time $10 when DesignChat launches. In return you get lifetime premium access: every premium feature, for life, with no subscription.</p>
+      <div class="facts">
+        <div class="fact"><div class="flabel">Pledge today</div><div class="fvalue">$0. No card is requested.</div></div>
+        <div class="fact"><div class="flabel">At launch</div><div class="fvalue">One-time $10</div></div>
+        <div class="fact"><div class="flabel">What you get</div><div class="fvalue">Lifetime premium access</div></div>
+        <div class="fact"><div class="flabel">Your signature</div><div class="fvalue">Your typed name and email</div></div>
+      </div>
+      <div class="callout">
+        <div class="ctitle">A pledge, not a payment</div>
+        <p>This pledge is non-binding. No payment is taken now and no card is requested. We will email you when DesignChat launches, and only then you decide whether to pay the one-time $10. Signing the pledge is simply typing your name and your email address.</p>
+      </div>
+      <a class="pledge-btn" href="https://tally.so/r/RWPvWJ" target="_blank" rel="noopener">Pledge now</a>
+      <p class="caption">Every pledge is recorded on a secure Tally form and stored, so we can count them and contact you at launch.</p>
+    </section>
+
+    <section>
+      <p class="label">Where things stand</p>
+      <p class="sub">An honest status</p>
+      <h3>DesignChat is in development</h3>
+      <p>Everything on this page describes the product we are building, not a finished app, and no launch date is promised. Your pledge tells us the idea matters to you and helps shape what we build first.</p>
+    </section>
+
+    <footer>DesignChat is in development. Page prepared 28 Nov 2026.</footer>
+  </main>
+</body>
+</html>
